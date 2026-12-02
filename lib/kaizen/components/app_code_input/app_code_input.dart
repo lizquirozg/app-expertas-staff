@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../constants/app_border.dart';
 import '../../constants/app_layout.dart';
 import '../../constants/app_radius.dart';
 import '../../constants/app_spacing.dart';
@@ -11,7 +12,13 @@ import 'app_code_input_style.dart';
 ///
 /// Un campo invisible encima de las casillas recibe lo que escribe la
 /// Experta (solo números) y las casillas muestran cada dígito.
-class AppCodeInput extends StatelessWidget {
+///
+/// Estados (Figma, 2-dic-2026):
+/// - Empty: casillas grises sin borde.
+/// - Focus: casillas con borde azul mientras el campo tiene el foco.
+/// - Filled: los 6 dígitos escritos, casillas con borde azul.
+/// - Error: dígitos escritos, casillas sin borde y mensaje en rojo debajo.
+class AppCodeInput extends StatefulWidget {
   const AppCodeInput({
     super.key,
     required this.controller,
@@ -24,6 +31,38 @@ class AppCodeInput extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final String? errorText;
   final FocusNode? focusNode;
+
+  @override
+  State<AppCodeInput> createState() => _AppCodeInputState();
+}
+
+class _AppCodeInputState extends State<AppCodeInput> {
+  FocusNode? _ownFocus;
+  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode());
+
+  @override
+  void initState() {
+    super.initState();
+    _focus.addListener(_onFocus);
+  }
+
+  @override
+  void didUpdateWidget(AppCodeInput old) {
+    super.didUpdateWidget(old);
+    if (old.focusNode != widget.focusNode) {
+      (old.focusNode ?? _ownFocus)?.removeListener(_onFocus);
+      _focus.addListener(_onFocus);
+    }
+  }
+
+  @override
+  void dispose() {
+    _focus.removeListener(_onFocus);
+    _ownFocus?.dispose();
+    super.dispose();
+  }
+
+  void _onFocus() => setState(() {});
 
   @override
   Widget build(BuildContext context) {
@@ -40,14 +79,18 @@ class AppCodeInput extends StatelessWidget {
           child: Stack(
             children: [
               ValueListenableBuilder<TextEditingValue>(
-                valueListenable: controller,
+                valueListenable: widget.controller,
                 builder: (context, value, _) {
                   final text = value.text;
+                  final hasError = widget.errorText != null;
+                  final filled = text.length == len;
+                  final outlined = !hasError && (_focus.hasFocus || filled);
                   return Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: List.generate(len, (i) {
                       return _Digit(
                         digit: i < text.length ? text[i] : '',
+                        outlined: outlined,
                       );
                     }),
                   );
@@ -59,9 +102,9 @@ class AppCodeInput extends StatelessWidget {
                   child: Semantics(
                     label: 'Código de 6 dígitos',
                     child: TextField(
-                      controller: controller,
-                      focusNode: focusNode,
-                      onChanged: onChanged,
+                      controller: widget.controller,
+                      focusNode: _focus,
+                      onChanged: widget.onChanged,
                       keyboardType: TextInputType.number,
                       maxLength: len,
                       showCursor: false,
@@ -81,13 +124,17 @@ class AppCodeInput extends StatelessWidget {
             ],
           ),
         ),
-        if (errorText != null) ...[
+        if (widget.errorText != null) ...[
           const SizedBox(height: AppSpacing.space8),
-          Text(
-            errorText!,
-            textAlign: TextAlign.center,
-            style: AppTypography.bodyMediumRegular
-                .copyWith(color: AppCodeInputStyle.errorText),
+          // En Figma el mensaje va alineado a la izquierda, con el ancho
+          // de las casillas.
+          SizedBox(
+            width: width,
+            child: Text(
+              widget.errorText!,
+              style: AppTypography.bodyMediumRegular
+                  .copyWith(color: AppCodeInputStyle.errorText),
+            ),
           ),
         ],
       ],
@@ -96,8 +143,9 @@ class AppCodeInput extends StatelessWidget {
 }
 
 class _Digit extends StatelessWidget {
-  const _Digit({required this.digit});
+  const _Digit({required this.digit, required this.outlined});
   final String digit;
+  final bool outlined;
 
   @override
   Widget build(BuildContext context) {
@@ -108,10 +156,16 @@ class _Digit extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppCodeInputStyle.digitBackground,
         borderRadius: BorderRadius.circular(AppRadius.radius12),
+        border: outlined
+            ? Border.all(
+                color: AppCodeInputStyle.digitBorderFocus,
+                width: AppBorder.borderDefault,
+              )
+            : null,
       ),
       child: Text(
         digit,
-        style: AppTypography.subtitleRegular
+        style: AppTypography.titleMediumBold
             .copyWith(color: AppCodeInputStyle.digitText),
       ),
     );
