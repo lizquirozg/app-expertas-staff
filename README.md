@@ -17,3 +17,30 @@ flutter pub get
 flutter analyze
 flutter run -d chrome
 ```
+
+## Cómo se usa
+
+- **En computadora:** a la izquierda está el panel; a la derecha, la app en un marco de celular.
+- **En celular:** la app ocupa toda la pantalla. La barra azul de arriba dice qué versión y escenario estás viendo; tócala para abrir el panel.
+
+El panel tiene tres pasos:
+
+1. **Versión de la app.** Hoy solo existe la actual (v1.12.1).
+2. **Escenario guardado.** Cada uno arranca un flujo con una Experta en cierta situación.
+3. **Ajustar a mano.** Cambia una variable (cuenta, celular, envío del código, bloqueo). Las combinaciones que no existen no se pueden elegir.
+
+Abajo están los **datos para probar** (celular, contraseña, código del SMS, número de Experta y fecha de nacimiento) y el botón **Volver a empezar**.
+
+## Datos ficticios
+
+- `lib/mock_data/experta_accesos.json`: la Experta de ejemplo, con la estructura del API (`status / msn / result`).
+- `lib/mock_data/reglas_accesos.json`: variables, combinaciones que no existen y escenarios guardados. Si cambia una regla, se cambia aquí.
+
+## Flujos construidos
+
+Master 01 · Onboarding y accesos (flujos vigentes):
+
+- A · Primer acceso
+- D · Login y validaciones
+- E · Olvidé mi contraseña
+- F · Cambio de dispositivo
