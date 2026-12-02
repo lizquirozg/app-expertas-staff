@@ -34,7 +34,9 @@ Selector inicial (`lib/app/shell/selector_perfil.dart`): Tecnología y Productos
 - Si un valor de Figma no tiene token, se reporta y se usa el token más cercano con un comentario.
 - No agregar paquetes externos sin aprobación de Liz. Aprobados: `get` (y `phosphoricons_flutter`, todavía sin usar).
 - El panel vive fuera del navegador de la app: no usar ahí Dropdown, Tooltip, SelectableText ni diálogos.
-- Botones: `AppButton` con tipos Primary, Primary light, Success y Ghost (el antiguo Link de Figma ahora es Button Type=Ghost). Ícono a la izquierda o a la derecha, nunca los dos.
+- Botones: `AppButton` con tipos Primary, Primary light, Border, Success, Critic y Ghost (el antiguo Link de Figma ahora es Button Type=Ghost); tamaños Small, Default y Large; estado Loading (Ghost no lo tiene). Ícono a la izquierda o a la derecha, nunca los dos.
+- El Sheets de Figma ahora se llama Frame (tipos Home, Page y Sheet; fondo White o Gray). En código sigue como `AppSheets` y solo existe el tipo Sheet.
+- Los componentes se leen de la librería publicada "🟦 Kaizen 4.0" (enlazada al Master 01).
 - Íconos: Phosphor con `AppPhosphorIcons`; los propios de Salevale (face-id) con `AppSalevaleIcons` (PNG en assets/icons, se pintan del color del componente).
 - Textos para las Expertas: los exactos de la tabla "Reglas y textos" del Master. Se dice "comisión", nunca "descuento por pronto pago".
 

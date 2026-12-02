@@ -4,7 +4,16 @@ import '../../constants/app_colors.dart';
 import '../../constants/app_spacing.dart';
 import '../app_top_bar.dart';
 
-/// Sheets de Kaizen, tipo Modal (regreso y cerrar, sin título).
+/// Fondo del contenido (Frame › Background en Figma).
+/// White = surface-default; Gray = surface-subtle.
+enum AppSheetsBackground { white, gray }
+
+/// Frame de Kaizen, tipo Sheet (regreso y cerrar, sin título).
+///
+/// En Figma este componente se llamaba "Sheets" y desde el 2-dic-2026 se
+/// llama "Frame" (tipos Home, Page y Sheet). Aquí se conserva el nombre
+/// AppSheets porque solo está construido el tipo Sheet; Home y Page se
+/// agregan cuando una pantalla los necesite.
 ///
 /// Plantilla de pantalla: Top bar arriba, Slot con el contenido en medio
 /// (con scroll si no cabe) y Actions abajo con uno o dos botones.
@@ -18,7 +27,12 @@ class AppSheets extends StatelessWidget {
     this.slotGap = AppSpacing.space40,
     this.centerContent = false,
     this.topToast,
+    this.background = AppSheetsBackground.white,
   });
+
+  /// Fondo de la pantalla. En Gray, el Top bar también es gris y la zona
+  /// Actions no lleva fondo propio.
+  final AppSheetsBackground background;
 
   /// Contenido del Slot.
   final List<Widget> children;
@@ -47,7 +61,9 @@ class AppSheets extends StatelessWidget {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.surfaceDefault,
+      backgroundColor: background == AppSheetsBackground.gray
+          ? AppColors.surfaceSubtle
+          : AppColors.surfaceDefault,
       body: Stack(
         children: [
           Column(
