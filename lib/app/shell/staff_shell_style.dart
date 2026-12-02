@@ -13,6 +13,9 @@ class StaffShellStyle {
 
   static const double anchoPanel = 380;
 
+  /// Ancho máximo de las opciones del selector inicial de perfil.
+  static const double anchoSelector = 480;
+
   /// Grosor del marco del celular.
   static const double bisel = AppSpacing.space12;
 

@@ -34,6 +34,8 @@ class _StaffPanelState extends State<StaffPanel> {
         // Se lee para que el panel se actualice al cambiar.
         final seleccionado = _staff.escenarioId.value;
         final valores = Map<String, String>.from(_staff.variables);
+        final perfil = _staff.perfil.value ?? PerfilStaff.tecnologiaProductos;
+        final esTecnologia = perfil == PerfilStaff.tecnologiaProductos;
         return ListView(
           controller: widget.scrollController,
           padding: const EdgeInsets.all(AppSpacing.space24),
@@ -49,7 +51,27 @@ class _StaffPanelState extends State<StaffPanel> {
               style: AppTypography.bodyMediumRegular
                   .copyWith(color: AppColors.textSecondary),
             ),
-            const SizedBox(height: AppSpacing.space24),
+            const SizedBox(height: AppSpacing.space8),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Área: ${StaffController.nombrePerfil(perfil)}',
+                    style: AppTypography.bodyMediumBold
+                        .copyWith(color: AppColors.textPrimary),
+                  ),
+                ),
+                AppLink(
+                  label: 'Cambiar',
+                  onTap: () {
+                    setState(() => _motivoNoValida = null);
+                    _staff.hojaAbierta.value = false;
+                    _staff.perfil.value = null;
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.space16),
             const _TituloPaso(numero: 1, texto: 'Versión de la app'),
             const _Opcion(
               titulo: StaffController.etiquetaVersionActual,
@@ -58,16 +80,18 @@ class _StaffPanelState extends State<StaffPanel> {
             const SizedBox(height: AppSpacing.space24),
             const _TituloPaso(numero: 2, texto: 'Escenario guardado'),
             ..._escenarios(seleccionado),
-            const SizedBox(height: AppSpacing.space16),
-            _AjusteAMano(
-              valores: valores,
-              variables: _staff.reglas.variables,
-              motivoNoValida: _motivoNoValida,
-              onCambio: (id, valor) {
-                final motivo = _staff.cambiarVariable(id, valor);
-                setState(() => _motivoNoValida = motivo);
-              },
-            ),
+            if (esTecnologia) ...[
+              const SizedBox(height: AppSpacing.space16),
+              _AjusteAMano(
+                valores: valores,
+                variables: _staff.reglas.variables,
+                motivoNoValida: _motivoNoValida,
+                onCambio: (id, valor) {
+                  final motivo = _staff.cambiarVariable(id, valor);
+                  setState(() => _motivoNoValida = motivo);
+                },
+              ),
+            ],
             const SizedBox(height: AppSpacing.space24),
             const _TituloPaso(texto: 'Datos para probar'),
             _DatosDePrueba(datos: _staff.datosDePrueba),
@@ -79,16 +103,18 @@ class _StaffPanelState extends State<StaffPanel> {
                 _staff.reiniciar();
               },
             ),
-            const SizedBox(height: AppSpacing.space8),
-            Center(
-              child: AppLink(
-                label: 'Ver componentes de Kaizen',
-                onTap: () {
-                  _staff.hojaAbierta.value = false;
-                  Get.toNamed(AppRoutes.componentes);
-                },
+            if (esTecnologia) ...[
+              const SizedBox(height: AppSpacing.space8),
+              Center(
+                child: AppLink(
+                  label: 'Ver componentes de Kaizen',
+                  onTap: () {
+                    _staff.hojaAbierta.value = false;
+                    Get.toNamed(AppRoutes.componentes);
+                  },
+                ),
               ),
-            ),
+            ],
           ],
         );
       }),

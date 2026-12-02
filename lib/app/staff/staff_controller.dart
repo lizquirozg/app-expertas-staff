@@ -4,6 +4,11 @@ import '../../data/dtos/experta_acceso_dto.dart';
 import '../../data/reglas_escenarios.dart';
 import '../routes/app_routes.dart';
 
+/// Desde qué área entra la persona. Cambia lo que se ve en el panel:
+/// - Tecnología y Productos: todo (escenarios, ajuste a mano, componentes).
+/// - Operación: versión y escenarios guardados, sin herramientas técnicas.
+enum PerfilStaff { tecnologiaProductos, operacion }
+
 /// Estado de App Expertas Staff: versión, escenario elegido, variables y
 /// lo que pasa durante la sesión simulada (contraseña, intentos, bloqueos).
 ///
@@ -31,6 +36,20 @@ class StaffController extends GetxController {
 
   /// Hoja de ajustes en celular (abierta o cerrada).
   final hojaAbierta = false.obs;
+
+  /// Perfil elegido en el selector inicial. Null = todavía no elige.
+  /// Vive en memoria: al recargar la página se vuelve a preguntar.
+  final perfil = Rxn<PerfilStaff>();
+
+  /// Guarda el perfil y arranca el escenario desde su primera pantalla.
+  void elegirPerfil(PerfilStaff p) {
+    perfil.value = p;
+    reiniciar();
+  }
+
+  static String nombrePerfil(PerfilStaff p) => p == PerfilStaff.operacion
+      ? 'Operación'
+      : 'Tecnología y Productos';
 
   // ---- Sesión simulada ----
   final contrasena = ''.obs;

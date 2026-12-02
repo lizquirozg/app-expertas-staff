@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../kaizen/kaizen.dart';
 import '../staff/staff_controller.dart';
 import 'phone_frame.dart';
+import 'selector_perfil.dart';
 import 'staff_panel.dart';
 import 'staff_shell_style.dart';
 
@@ -21,13 +22,24 @@ class StaffShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        if (constraints.maxWidth >= StaffShellStyle.anchoComputadora) {
-          return _VistaComputadora(child: child);
-        }
-        return _VistaCelular(alto: constraints.maxHeight, child: child);
-      },
+    final staff = StaffController.to;
+    return Stack(
+      children: [
+        LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxWidth >= StaffShellStyle.anchoComputadora) {
+              return _VistaComputadora(child: child);
+            }
+            return _VistaCelular(alto: constraints.maxHeight, child: child);
+          },
+        ),
+        // Selector inicial: cubre todo hasta que la persona elige su área.
+        Obx(
+          () => staff.perfil.value == null
+              ? const Positioned.fill(child: SelectorPerfil())
+              : const SizedBox.shrink(),
+        ),
+      ],
     );
   }
 }

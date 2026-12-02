@@ -22,6 +22,13 @@ flutter run -d chrome
 
 ## Cómo se usa
 
+Al abrir, se elige el área:
+
+- **Tecnología y Productos:** ve todo (escenarios, ajuste a mano, datos para probar y componentes de Kaizen).
+- **Operación:** ve la versión de la app y los escenarios guardados, sin las herramientas técnicas.
+
+El área se puede cambiar desde el panel con el link "Cambiar".
+
 - **En computadora:** a la izquierda está el panel; a la derecha, la app en un marco de celular.
 - **En celular:** la app ocupa toda la pantalla. La barra azul de arriba dice qué versión y escenario estás viendo; tócala para abrir el panel.
 
