@@ -94,11 +94,11 @@ class _VistaCelular extends StatelessWidget {
               right: 0,
               bottom: 0,
               height: alto * StaffShellStyle.altoHoja,
-              child: ClipRRect(
-                borderRadius: const BorderRadius.vertical(
+              child: const ClipRRect(
+                borderRadius: BorderRadius.vertical(
                   top: Radius.circular(AppRadius.radius12),
                 ),
-                child: const StaffPanel(),
+                child: StaffPanel(),
               ),
             ),
           ],
