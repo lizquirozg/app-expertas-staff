@@ -1,0 +1,117 @@
+{
+  "segmento": "Master 01 · Onboarding y accesos",
+  "variables": [
+    {
+      "id": "cuenta",
+      "nombre": "Cuenta de la Experta",
+      "default": "activa",
+      "valores": [
+        { "id": "sin_activar", "nombre": "Sin activar (primer acceso)" },
+        { "id": "activa", "nombre": "App activada" }
+      ]
+    },
+    {
+      "id": "celular",
+      "nombre": "Celular desde el que entra",
+      "default": "primera_vez",
+      "valores": [
+        { "id": "primera_vez", "nombre": "Primera vez en este celular" },
+        { "id": "biometricos", "nombre": "Ya inició sesión aquí (biométricos)" },
+        { "id": "nuevo", "nombre": "Celular nuevo (tiene otro registrado)" }
+      ]
+    },
+    {
+      "id": "envio_codigo",
+      "nombre": "Envío del código en Olvidé mi contraseña",
+      "default": "ok",
+      "valores": [
+        { "id": "ok", "nombre": "Llega bien" },
+        { "id": "falla", "nombre": "Falla el envío" }
+      ]
+    },
+    {
+      "id": "bloqueo_login",
+      "nombre": "Bloqueo del login",
+      "default": "no",
+      "valores": [
+        { "id": "no", "nombre": "Sin bloqueo" },
+        { "id": "bloqueada", "nombre": "Bloqueada (le faltan 19 minutos)" }
+      ]
+    }
+  ],
+  "combinacionesNoValidas": [
+    {
+      "cuenta": "sin_activar",
+      "celular": "biometricos",
+      "motivo": "Si no ha activado su app, nunca ha iniciado sesión en este celular."
+    },
+    {
+      "cuenta": "sin_activar",
+      "celular": "nuevo",
+      "motivo": "Si no ha activado su app, no tiene un celular registrado."
+    },
+    {
+      "cuenta": "sin_activar",
+      "bloqueo_login": "bloqueada",
+      "motivo": "El bloqueo del login es para Expertas que ya activaron su app."
+    }
+  ],
+  "escenarios": [
+    {
+      "id": "a-primer-acceso",
+      "flujo": "A · Primer acceso",
+      "nombre": "Experta que activa su app",
+      "descripcion": "Abre la app por primera vez, toca \"Activar mi aplicación\" y crea su contraseña.",
+      "inicio": "/",
+      "variables": { "cuenta": "sin_activar", "celular": "primera_vez", "envio_codigo": "ok", "bloqueo_login": "no" }
+    },
+    {
+      "id": "d-primera-vez",
+      "flujo": "D · Login y validaciones",
+      "nombre": "Primera vez en este celular",
+      "descripcion": "Ya activó su app. Entra con celular y contraseña; todavía no ve biométricos.",
+      "inicio": "/",
+      "variables": { "cuenta": "activa", "celular": "primera_vez", "envio_codigo": "ok", "bloqueo_login": "no" }
+    },
+    {
+      "id": "d-biometricos",
+      "flujo": "D · Login y validaciones",
+      "nombre": "Ya inició sesión antes (biométricos)",
+      "descripcion": "Después de la marca pasa directo al login con biométricos.",
+      "inicio": "/",
+      "variables": { "cuenta": "activa", "celular": "biometricos", "envio_codigo": "ok", "bloqueo_login": "no" }
+    },
+    {
+      "id": "d-bloqueada",
+      "flujo": "D · Login y validaciones",
+      "nombre": "Bloqueada por intentos",
+      "descripcion": "Vuelve durante el bloqueo de 20 minutos y ve los minutos que faltan.",
+      "inicio": "/login",
+      "variables": { "cuenta": "activa", "celular": "primera_vez", "envio_codigo": "ok", "bloqueo_login": "bloqueada" }
+    },
+    {
+      "id": "e-camino-feliz",
+      "flujo": "E · Olvidé mi contraseña",
+      "nombre": "Cambia su contraseña",
+      "descripcion": "Desde el login toca \"Olvidé mi contraseña\" y crea una nueva.",
+      "inicio": "/login",
+      "variables": { "cuenta": "activa", "celular": "primera_vez", "envio_codigo": "ok", "bloqueo_login": "no" }
+    },
+    {
+      "id": "e-falla-envio",
+      "flujo": "E · Olvidé mi contraseña",
+      "nombre": "Falla el envío del código",
+      "descripcion": "Al tocar \"Enviar código\" ve el aviso de error y se queda en la pantalla.",
+      "inicio": "/login",
+      "variables": { "cuenta": "activa", "celular": "primera_vez", "envio_codigo": "falla", "bloqueo_login": "no" }
+    },
+    {
+      "id": "f-celular-nuevo",
+      "flujo": "F · Cambio de dispositivo",
+      "nombre": "Entra desde un celular nuevo",
+      "descripcion": "Inicia sesión en otro celular, confirma que es ella y el anterior queda desvinculado.",
+      "inicio": "/login",
+      "variables": { "cuenta": "activa", "celular": "nuevo", "envio_codigo": "ok", "bloqueo_login": "no" }
+    }
+  ]
+}
