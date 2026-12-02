@@ -27,7 +27,7 @@ lib/
 ```
 
 ## Perfiles
-Selector inicial (`lib/app/shell/selector_perfil.dart`): Tecnología y Productos ve todo el panel; Operación ve solo versión, escenarios guardados, datos para probar y "Volver a empezar" (sin ajuste a mano ni componentes). El perfil vive en memoria.
+Selector inicial (`lib/app/shell/selector_perfil.dart`): Tecnología y Productos ve todo el panel; Operación ve solo versión, escenarios guardados, datos para probar y "Volver a empezar" (sin ajuste a mano ni componentes). El perfil vive en memoria. Cada escenario de `reglas_accesos.json` dice en `perfiles` qué área lo ve. Operación: Primer acceso, Experta que ya activó su app (login, cambio de contraseña y bloqueo funcionan normal) y Cambio de dispositivo.
 
 ## Reglas de código
 - Solo tokens de `lib/kaizen/constants`. Prohibido escribir a mano colores, tamaños, espaciados o fuentes en pantallas.

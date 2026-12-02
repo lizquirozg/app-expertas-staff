@@ -6,8 +6,14 @@
       "nombre": "Cuenta de la Experta",
       "default": "activa",
       "valores": [
-        { "id": "sin_activar", "nombre": "Sin activar (primer acceso)" },
-        { "id": "activa", "nombre": "App activada" }
+        {
+          "id": "sin_activar",
+          "nombre": "Sin activar (primer acceso)"
+        },
+        {
+          "id": "activa",
+          "nombre": "App activada"
+        }
       ]
     },
     {
@@ -15,9 +21,18 @@
       "nombre": "Celular desde el que entra",
       "default": "primera_vez",
       "valores": [
-        { "id": "primera_vez", "nombre": "Primera vez en este celular" },
-        { "id": "biometricos", "nombre": "Ya inició sesión aquí (biométricos)" },
-        { "id": "nuevo", "nombre": "Celular nuevo (tiene otro registrado)" }
+        {
+          "id": "primera_vez",
+          "nombre": "Primera vez en este celular"
+        },
+        {
+          "id": "biometricos",
+          "nombre": "Ya inició sesión aquí (biométricos)"
+        },
+        {
+          "id": "nuevo",
+          "nombre": "Celular nuevo (tiene otro registrado)"
+        }
       ]
     },
     {
@@ -25,8 +40,14 @@
       "nombre": "Envío del código en Olvidé mi contraseña",
       "default": "ok",
       "valores": [
-        { "id": "ok", "nombre": "Llega bien" },
-        { "id": "falla", "nombre": "Falla el envío" }
+        {
+          "id": "ok",
+          "nombre": "Llega bien"
+        },
+        {
+          "id": "falla",
+          "nombre": "Falla el envío"
+        }
       ]
     },
     {
@@ -34,8 +55,14 @@
       "nombre": "Bloqueo del login",
       "default": "no",
       "valores": [
-        { "id": "no", "nombre": "Sin bloqueo" },
-        { "id": "bloqueada", "nombre": "Bloqueada (le faltan 19 minutos)" }
+        {
+          "id": "no",
+          "nombre": "Sin bloqueo"
+        },
+        {
+          "id": "bloqueada",
+          "nombre": "Bloqueada (le faltan 19 minutos)"
+        }
       ]
     }
   ],
@@ -63,7 +90,32 @@
       "nombre": "Experta que activa su app",
       "descripcion": "Abre la app por primera vez, toca \"Activar mi aplicación\" y crea su contraseña.",
       "inicio": "/",
-      "variables": { "cuenta": "sin_activar", "celular": "primera_vez", "envio_codigo": "ok", "bloqueo_login": "no" }
+      "variables": {
+        "cuenta": "sin_activar",
+        "celular": "primera_vez",
+        "envio_codigo": "ok",
+        "bloqueo_login": "no"
+      },
+      "perfiles": [
+        "tecnologia",
+        "operacion"
+      ]
+    },
+    {
+      "id": "o-experta-activa",
+      "flujo": "D · E · Login y cambio de contraseña",
+      "nombre": "Experta que ya activó su app",
+      "descripcion": "Entra con su celular y contraseña. Desde el login puede cambiar su contraseña; si se equivoca 5 veces, se bloquea 20 minutos.",
+      "inicio": "/",
+      "variables": {
+        "cuenta": "activa",
+        "celular": "primera_vez",
+        "envio_codigo": "ok",
+        "bloqueo_login": "no"
+      },
+      "perfiles": [
+        "operacion"
+      ]
     },
     {
       "id": "d-primera-vez",
@@ -71,7 +123,15 @@
       "nombre": "Primera vez en este celular",
       "descripcion": "Ya activó su app. Entra con celular y contraseña; todavía no ve biométricos.",
       "inicio": "/",
-      "variables": { "cuenta": "activa", "celular": "primera_vez", "envio_codigo": "ok", "bloqueo_login": "no" }
+      "variables": {
+        "cuenta": "activa",
+        "celular": "primera_vez",
+        "envio_codigo": "ok",
+        "bloqueo_login": "no"
+      },
+      "perfiles": [
+        "tecnologia"
+      ]
     },
     {
       "id": "d-biometricos",
@@ -79,7 +139,15 @@
       "nombre": "Ya inició sesión antes (biométricos)",
       "descripcion": "Después de la marca pasa directo al login con biométricos.",
       "inicio": "/",
-      "variables": { "cuenta": "activa", "celular": "biometricos", "envio_codigo": "ok", "bloqueo_login": "no" }
+      "variables": {
+        "cuenta": "activa",
+        "celular": "biometricos",
+        "envio_codigo": "ok",
+        "bloqueo_login": "no"
+      },
+      "perfiles": [
+        "tecnologia"
+      ]
     },
     {
       "id": "d-bloqueada",
@@ -87,7 +155,15 @@
       "nombre": "Bloqueada por intentos",
       "descripcion": "Vuelve durante el bloqueo de 20 minutos y ve los minutos que faltan.",
       "inicio": "/login",
-      "variables": { "cuenta": "activa", "celular": "primera_vez", "envio_codigo": "ok", "bloqueo_login": "bloqueada" }
+      "variables": {
+        "cuenta": "activa",
+        "celular": "primera_vez",
+        "envio_codigo": "ok",
+        "bloqueo_login": "bloqueada"
+      },
+      "perfiles": [
+        "tecnologia"
+      ]
     },
     {
       "id": "e-camino-feliz",
@@ -95,7 +171,15 @@
       "nombre": "Cambia su contraseña",
       "descripcion": "Desde el login toca \"Olvidé mi contraseña\" y crea una nueva.",
       "inicio": "/login",
-      "variables": { "cuenta": "activa", "celular": "primera_vez", "envio_codigo": "ok", "bloqueo_login": "no" }
+      "variables": {
+        "cuenta": "activa",
+        "celular": "primera_vez",
+        "envio_codigo": "ok",
+        "bloqueo_login": "no"
+      },
+      "perfiles": [
+        "tecnologia"
+      ]
     },
     {
       "id": "e-falla-envio",
@@ -103,7 +187,15 @@
       "nombre": "Falla el envío del código",
       "descripcion": "Al tocar \"Enviar código\" ve el aviso de error y se queda en la pantalla.",
       "inicio": "/login",
-      "variables": { "cuenta": "activa", "celular": "primera_vez", "envio_codigo": "falla", "bloqueo_login": "no" }
+      "variables": {
+        "cuenta": "activa",
+        "celular": "primera_vez",
+        "envio_codigo": "falla",
+        "bloqueo_login": "no"
+      },
+      "perfiles": [
+        "tecnologia"
+      ]
     },
     {
       "id": "f-celular-nuevo",
@@ -111,7 +203,16 @@
       "nombre": "Entra desde un celular nuevo",
       "descripcion": "Inicia sesión en otro celular, confirma que es ella y el anterior queda desvinculado.",
       "inicio": "/login",
-      "variables": { "cuenta": "activa", "celular": "nuevo", "envio_codigo": "ok", "bloqueo_login": "no" }
+      "variables": {
+        "cuenta": "activa",
+        "celular": "nuevo",
+        "envio_codigo": "ok",
+        "bloqueo_login": "no"
+      },
+      "perfiles": [
+        "tecnologia",
+        "operacion"
+      ]
     }
   ]
 }

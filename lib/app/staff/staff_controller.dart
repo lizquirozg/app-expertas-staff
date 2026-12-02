@@ -44,7 +44,24 @@ class StaffController extends GetxController {
   /// Guarda el perfil y arranca el escenario desde su primera pantalla.
   void elegirPerfil(PerfilStaff p) {
     perfil.value = p;
+    final visibles = escenariosVisibles;
+    final actual = escenario;
+    if (visibles.isNotEmpty && (actual == null || !visibles.contains(actual))) {
+      // El escenario que estaba elegido no es de esta área: se usa el
+      // primero de su lista.
+      escenarioId.value = visibles.first.id;
+      variables.assignAll(
+        {...reglas.valoresPorDefecto, ...visibles.first.variables},
+      );
+    }
     reiniciar();
+  }
+
+  /// Escenarios guardados que ve el área elegida.
+  List<EscenarioGuardado> get escenariosVisibles {
+    final clave =
+        perfil.value == PerfilStaff.operacion ? 'operacion' : 'tecnologia';
+    return reglas.escenarios.where((e) => e.perfiles.contains(clave)).toList();
   }
 
   static String nombrePerfil(PerfilStaff p) => p == PerfilStaff.operacion
