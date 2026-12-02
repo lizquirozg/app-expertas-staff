@@ -77,10 +77,12 @@ class _StaffPanelState extends State<StaffPanel> {
               titulo: StaffController.etiquetaVersionActual,
               seleccionada: true,
             ),
-            const SizedBox(height: AppSpacing.space24),
-            const _TituloPaso(numero: 2, texto: 'Escenario guardado'),
-            ..._escenarios(seleccionado),
+            // Operación por ahora solo cambia de versión: entra como una
+            // Experta que ya usa la app (con biométricos), sin escenarios.
             if (esTecnologia) ...[
+              const SizedBox(height: AppSpacing.space24),
+              const _TituloPaso(numero: 2, texto: 'Escenario guardado'),
+              ..._escenarios(seleccionado),
               const SizedBox(height: AppSpacing.space16),
               _AjusteAMano(
                 valores: valores,
