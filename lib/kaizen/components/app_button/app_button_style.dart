@@ -2,34 +2,56 @@ import 'package:flutter/painting.dart';
 
 import '../../constants/app_colors.dart';
 
-/// Tipos del componente Button de Kaizen que usa el Master 01.
+/// Tipos del componente Button de Kaizen que usan las pantallas.
 /// Disabled se maneja como estado (igual que front), no como tipo.
-enum AppButtonType { primary, primaryLight, secondary }
+///
+/// Ghost: botón sin fondo, texto de color tertiary. Antes era el componente
+/// Link; en Figma hoy se llama Type=Ghost (podría pasar a llamarse Link).
+enum AppButtonType { primary, primaryLight, success, ghost }
 
 class AppButtonStyle {
   AppButtonStyle._();
 
-  static Color fill(AppButtonType type, {required bool enabled}) {
+  /// Fondo del botón. Ghost no tiene fondo, tampoco deshabilitado.
+  static Color? fill(AppButtonType type, {required bool enabled}) {
+    if (type == AppButtonType.ghost) return null;
     if (!enabled) return AppColors.btnDisabledFill;
     switch (type) {
       case AppButtonType.primary:
         return AppColors.btnPrimaryFill;
       case AppButtonType.primaryLight:
         return AppColors.btnPrimaryLightFill;
-      case AppButtonType.secondary:
-        return AppColors.btnSecondaryFill;
+      case AppButtonType.success:
+        return AppColors.btnSuccessFill;
+      case AppButtonType.ghost:
+        return null;
     }
   }
 
-  static Color content(AppButtonType type, {required bool enabled}) {
-    if (!enabled) return AppColors.btnDisabledText;
+  /// Color del texto.
+  static Color text(AppButtonType type, {required bool enabled}) {
+    if (!enabled) {
+      return type == AppButtonType.ghost
+          ? AppColors.btnGhostTextDisabled
+          : AppColors.btnDisabledText;
+    }
     switch (type) {
       case AppButtonType.primary:
         return AppColors.btnPrimaryText;
       case AppButtonType.primaryLight:
         return AppColors.btnPrimaryLightText;
-      case AppButtonType.secondary:
-        return AppColors.btnSecondaryText;
+      case AppButtonType.success:
+        return AppColors.btnSuccessText;
+      case AppButtonType.ghost:
+        return AppColors.btnGhostText;
     }
+  }
+
+  /// Color del ícono.
+  static Color icon(AppButtonType type, {required bool enabled}) {
+    if (type == AppButtonType.ghost) {
+      return enabled ? AppColors.btnGhostIcon : AppColors.iconDisabled;
+    }
+    return text(type, enabled: enabled);
   }
 }

@@ -35,10 +35,12 @@ class BienvenidaScreen extends StatelessWidget {
                 ),
                 Expanded(
                   child: SingleChildScrollView(
+                    padding: const EdgeInsets.only(
+                      top: AppLayout.onboardingTopPadding,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const SizedBox(height: AppSpacing.space40),
                         Padding(
                           padding: const EdgeInsets.all(AppSpacing.space20),
                           child: Column(
@@ -65,6 +67,9 @@ class BienvenidaScreen extends StatelessWidget {
                             ],
                           ),
                         ),
+                        // Content: Figma usa 19 sin variable; se usa
+                        // space-20, el token más cercano.
+                        const SizedBox(height: AppSpacing.space20),
                         if (bloqueada) ...[
                           AppToastAlert(
                             type: AppToastAlertType.error,
@@ -75,7 +80,7 @@ class BienvenidaScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: AppSpacing.space20),
                         ],
-                        AppButton.secondary(
+                        AppButton.success(
                           'Iniciar sesión',
                           onPressed: () => Get.toNamed(AppRoutes.login),
                         ),
@@ -89,6 +94,7 @@ class BienvenidaScreen extends StatelessWidget {
                               : () =>
                                   Get.toNamed(AppRoutes.primerAccesoCelular),
                         ),
+                        // Content: 19 en Figma (space-20, el más cercano).
                         const SizedBox(height: AppSpacing.space20),
                         const TextoVersion(
                           version: StaffController.versionActual,
@@ -106,9 +112,11 @@ class BienvenidaScreen extends StatelessWidget {
                     children: [
                       Text(
                         'Quiero afiliarme',
-                        style: AppTypography.bodyLargeRegular
+                        style: AppTypography.bodyLargeLight
                             .copyWith(color: AppColors.textInverse),
                       ),
+                      // Figma usa 5 sin variable; space-4 es el más cercano.
+                      const SizedBox(height: AppSpacing.space4),
                       const Icon(
                         AppPhosphorIcons.caretDown,
                         size: AppIcons.size2xs,

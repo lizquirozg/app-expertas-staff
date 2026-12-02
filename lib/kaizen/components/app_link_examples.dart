@@ -15,11 +15,6 @@ class AppLinkExamples extends StatelessWidget {
       children: [
         AppLink(label: 'Reenviar código', onTap: noop),
         AppLink(
-          label: 'Iniciar sesión con biométricos',
-          leftIcon: AppPhosphorIcons.faceId,
-          onTap: noop,
-        ),
-        AppLink(
           label: 'Iniciar sesión con contraseña',
           leftIcon: AppPhosphorIcons.password,
           onTap: noop,

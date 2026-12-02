@@ -127,8 +127,8 @@ class BotonMenuTresPuntos extends StatelessWidget {
     return Semantics(
       label: 'Más opciones',
       child: SizedBox(
-        width: AppLayout.controlHeight,
-        height: AppLayout.controlHeight,
+        width: AppIcons.sizeXs,
+        height: AppIcons.sizeXs,
         child: Align(
           alignment: Alignment.topRight,
           child: Icon(

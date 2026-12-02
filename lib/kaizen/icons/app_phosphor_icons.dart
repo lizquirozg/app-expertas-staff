@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-/// Íconos Phosphor que usan las pantallas del Master 01.
+/// Íconos Phosphor que usan las pantallas del Master 01. Los íconos propios
+/// de Salevale (como face-id) están en `app_icon.dart`.
 ///
 /// Se usan los archivos de fuente oficiales de Phosphor (assets/fonts,
 /// licencia MIT) para no depender de la API de un paquete que no se pudo
@@ -32,8 +33,4 @@ class AppPhosphorIcons {
   static const IconData xCircle = IconData(0xe4f8, fontFamily: _fill);
   static const IconData info = IconData(0xe2ce, fontFamily: _fill);
   static const IconData password = IconData(0xe752, fontFamily: _fill);
-
-  /// Kaizen usa un ícono propio "face-id" que no existe en Phosphor.
-  /// Mientras se exporta, se usa ScanSmiley, el más parecido.
-  static const IconData faceId = IconData(0xebb4, fontFamily: _regular);
 }
