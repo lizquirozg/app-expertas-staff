@@ -97,24 +97,7 @@
         "bloqueo_login": "no"
       },
       "perfiles": [
-        "tecnologia",
-        "operacion"
-      ]
-    },
-    {
-      "id": "o-experta-activa",
-      "flujo": "D · E · Login y cambio de contraseña",
-      "nombre": "Experta que ya activó su app",
-      "descripcion": "Entra con su celular y contraseña. Desde el login puede cambiar su contraseña; si se equivoca 5 veces, se bloquea 20 minutos.",
-      "inicio": "/",
-      "variables": {
-        "cuenta": "activa",
-        "celular": "primera_vez",
-        "envio_codigo": "ok",
-        "bloqueo_login": "no"
-      },
-      "perfiles": [
-        "operacion"
+        "tecnologia"
       ]
     },
     {
@@ -146,7 +129,8 @@
         "bloqueo_login": "no"
       },
       "perfiles": [
-        "tecnologia"
+        "tecnologia",
+        "operacion"
       ]
     },
     {
@@ -210,8 +194,7 @@
         "bloqueo_login": "no"
       },
       "perfiles": [
-        "tecnologia",
-        "operacion"
+        "tecnologia"
       ]
     }
   ]

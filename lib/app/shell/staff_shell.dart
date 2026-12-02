@@ -82,8 +82,10 @@ class _VistaCelular extends StatelessWidget {
           Column(
             children: [
               _BarraSuperior(
-                texto: '${StaffController.etiquetaVersionActual} · '
-                    '${staff.etiquetaEscenario}',
+                texto: staff.perfil.value == PerfilStaff.operacion
+                    ? StaffController.etiquetaVersionActual
+                    : '${StaffController.etiquetaVersionActual} · '
+                        '${staff.etiquetaEscenario}',
                 abierta: abierta,
                 onTap: () => staff.hojaAbierta.value = !abierta,
               ),
