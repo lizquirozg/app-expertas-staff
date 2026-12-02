@@ -14,6 +14,7 @@ class AppPhosphorIcons {
   static const String _fill = 'PhosphorFill';
 
   static const IconData caretLeft = IconData(0xe138, fontFamily: _regular);
+  static const IconData caretRight = IconData(0xe13a, fontFamily: _regular);
   static const IconData caretDown = IconData(0xe136, fontFamily: _regular);
   static const IconData x = IconData(0xe4f6, fontFamily: _regular);
   static const IconData calendarBlank =

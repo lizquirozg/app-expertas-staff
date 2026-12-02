@@ -8,6 +8,11 @@ class AppIcons {
   /// 2XS
   static const double size2xs = 16;
 
+  /// 20: ícono del Button Large y loader del Button Default. En Figma no
+  /// está ligado a una talla con nombre de la escala Icon; pendiente de
+  /// confirmar su token.
+  static const double size20 = 20;
+
   /// XS
   static const double sizeXs = 24;
 

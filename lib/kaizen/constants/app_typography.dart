@@ -43,6 +43,9 @@ class AppTypography {
   /// Subtitle/Regular · 18/24
   static final TextStyle subtitleRegular = _style(size18, line24, regular);
 
+  /// Subtitle/Bold · 18/24 (texto del Button Large)
+  static final TextStyle subtitleBold = _style(size18, line24, bold);
+
   /// Subtitle/Light · 18/24
   static final TextStyle subtitleLight = _style(size18, line24, light);
 

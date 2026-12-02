@@ -50,9 +50,13 @@ class AppColors {
   static const Color warningSecondary50 = Color(0xFFFDF8E8);
   static const Color warningSecondary200 = Color(0xFFFFF09E);
 
+  /// Status/Warning/warning-600. Lo usa Btn-Style/Critic (vía
+  /// Feedback/feedback-warning).
+  static const Color warning600 = Color(0xFFF7C71B);
+
   /// Color del ícono Warning del Toast alert. En Figma el ícono trae este
   /// valor sin variable ligada: pendiente de confirmar su token.
-  static const Color warningIcon = Color(0xFFF7C71B);
+  static const Color warningIcon = warning600;
 
   // Semánticos (Text / Surface / Border)
   static const Color textPrimary = dark800;
@@ -92,6 +96,14 @@ class AppColors {
   static const Color btnGhostText = tertiary800;
   static const Color btnGhostIcon = tertiary800;
   static const Color btnGhostTextDisabled = neutral400;
+
+  /// Btn-Style/Border: solo contorno, sin fondo.
+  static const Color btnBorderColor = primary600;
+  static const Color btnBorderText = primary600;
+
+  /// Btn-Style/Critic (ámbar): acciones delicadas que borran o cancelan.
+  static const Color btnCriticFill = warning600;
+  static const Color btnCriticText = textPrimary;
 
   static const Color btnDisabledFill = borderColorDefault;
   static const Color btnDisabledText = neutral400;

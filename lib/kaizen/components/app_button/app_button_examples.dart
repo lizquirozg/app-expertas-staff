@@ -12,33 +12,65 @@ class AppButtonExamples extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     void noop() {}
+    const gap = SizedBox(height: AppSpacing.space16);
     return ExamplesScaffold(
       title: 'Button',
       children: [
+        // Tipos (tamaño Default)
         AppButton.primary('Continuar', onPressed: noop),
-        const SizedBox(height: AppSpacing.space16),
+        gap,
         AppButton.primaryLight('Olvidé mi contraseña', onPressed: noop),
-        const SizedBox(height: AppSpacing.space16),
+        gap,
+        AppButton.border('Ver detalle', onPressed: noop),
+        gap,
         AppButton.success('Iniciar sesión', onPressed: noop),
-        const SizedBox(height: AppSpacing.space16),
+        gap,
+        AppButton.critic('Cancelar vale', onPressed: noop),
+        gap,
         AppButton.ghost(
           'Iniciar sesión con biométricos',
           onPressed: noop,
           leftIcon: AppSalevaleIcons.faceId,
         ),
-        const SizedBox(height: AppSpacing.space16),
+        gap,
         AppButton.ghost(
           'Iniciar sesión con contraseña',
           onPressed: noop,
           leftIcon: const AppIconSource.phosphor(AppPhosphorIcons.password),
         ),
-        const SizedBox(height: AppSpacing.space16),
+        gap,
+        // Disabled
         const AppButton.primary('Disabled', onPressed: null),
-        const SizedBox(height: AppSpacing.space16),
+        gap,
         const AppButton.ghost(
           'Iniciar sesión con biométricos',
           onPressed: null,
           leftIcon: AppSalevaleIcons.faceId,
+        ),
+        gap,
+        // Loading
+        AppButton.primary('Continuar', onPressed: noop, loading: true),
+        gap,
+        AppButton.border('Ver detalle', onPressed: noop, loading: true),
+        gap,
+        // Tamaños
+        Align(
+          alignment: Alignment.centerLeft,
+          child: AppButton.primary(
+            'Small',
+            onPressed: noop,
+            size: AppButtonSize.small,
+            fullWidth: false,
+          ),
+        ),
+        gap,
+        AppButton.primary('Default', onPressed: noop),
+        gap,
+        AppButton.primary(
+          'Large',
+          onPressed: noop,
+          size: AppButtonSize.large,
+          rightIcon: const AppIconSource.phosphor(AppPhosphorIcons.caretRight),
         ),
       ],
     );
