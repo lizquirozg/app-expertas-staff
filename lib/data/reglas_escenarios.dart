@@ -93,6 +93,7 @@ class EscenarioGuardado {
     required this.descripcion,
     required this.inicio,
     required this.variables,
+    required this.perfiles,
   });
 
   final String id;
@@ -102,8 +103,12 @@ class EscenarioGuardado {
   final String inicio;
   final Map<String, String> variables;
 
+  /// Áreas que ven este escenario en el panel: "tecnologia", "operacion".
+  final List<String> perfiles;
+
   factory EscenarioGuardado.fromJson(Map<String, dynamic> json) {
     final vars = json['variables'];
+    final perfiles = json['perfiles'];
     return EscenarioGuardado(
       id: '${json['id']}',
       flujo: '${json['flujo']}',
@@ -113,6 +118,9 @@ class EscenarioGuardado {
       variables: vars is Map<String, dynamic>
           ? vars.map((k, v) => MapEntry(k, '$v'))
           : const {},
+      perfiles: perfiles is List
+          ? perfiles.map((p) => '$p').toList()
+          : const ['tecnologia'],
     );
   }
 }

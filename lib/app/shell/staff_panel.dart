@@ -124,7 +124,7 @@ class _StaffPanelState extends State<StaffPanel> {
   List<Widget> _escenarios(String? seleccionado) {
     final widgets = <Widget>[];
     String? flujoActual;
-    for (final e in _staff.reglas.escenarios) {
+    for (final e in _staff.escenariosVisibles) {
       if (e.flujo != flujoActual) {
         flujoActual = e.flujo;
         widgets.add(
