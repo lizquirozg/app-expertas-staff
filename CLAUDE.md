@@ -26,6 +26,9 @@ lib/
   features/<flujo>/presentation/  pantallas por flujo del Master
 ```
 
+## Perfiles
+Selector inicial (`lib/app/shell/selector_perfil.dart`): Tecnología y Productos ve todo el panel; Operación ve solo versión, escenarios guardados, datos para probar y "Volver a empezar" (sin ajuste a mano ni componentes). El perfil vive en memoria.
+
 ## Reglas de código
 - Solo tokens de `lib/kaizen/constants`. Prohibido escribir a mano colores, tamaños, espaciados o fuentes en pantallas.
 - Si un valor de Figma no tiene token, se reporta y se usa el token más cercano con un comentario.
