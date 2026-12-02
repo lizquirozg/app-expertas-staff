@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../constants/app_spacing.dart';
+import '../../icons/app_icon.dart';
 import '../../icons/app_phosphor_icons.dart';
 import '../examples_scaffold.dart';
 import 'app_button.dart';
@@ -18,15 +19,27 @@ class AppButtonExamples extends StatelessWidget {
         const SizedBox(height: AppSpacing.space16),
         AppButton.primaryLight('Olvidé mi contraseña', onPressed: noop),
         const SizedBox(height: AppSpacing.space16),
-        AppButton.secondary('Iniciar sesión', onPressed: noop),
+        AppButton.success('Iniciar sesión', onPressed: noop),
         const SizedBox(height: AppSpacing.space16),
-        AppButton.primary(
-          'Iniciar sesión',
+        AppButton.ghost(
+          'Iniciar sesión con biométricos',
           onPressed: noop,
-          rightIcon: AppPhosphorIcons.faceId,
+          leftIcon: AppSalevaleIcons.faceId,
+        ),
+        const SizedBox(height: AppSpacing.space16),
+        AppButton.ghost(
+          'Iniciar sesión con contraseña',
+          onPressed: noop,
+          leftIcon: const AppIconSource.phosphor(AppPhosphorIcons.password),
         ),
         const SizedBox(height: AppSpacing.space16),
         const AppButton.primary('Disabled', onPressed: null),
+        const SizedBox(height: AppSpacing.space16),
+        const AppButton.ghost(
+          'Iniciar sesión con biométricos',
+          onPressed: null,
+          leftIcon: AppSalevaleIcons.faceId,
+        ),
       ],
     );
   }

@@ -8,6 +8,7 @@ export 'constants/app_layout.dart';
 export 'constants/app_radius.dart';
 export 'constants/app_spacing.dart';
 export 'constants/app_typography.dart';
+export 'icons/app_icon.dart';
 export 'icons/app_phosphor_icons.dart';
 export 'components/app_button/app_button.dart';
 export 'components/app_button/app_button_style.dart';

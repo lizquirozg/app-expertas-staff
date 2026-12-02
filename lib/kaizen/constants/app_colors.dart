@@ -64,6 +64,9 @@ class AppColors {
   static const Color textError = error600;
   static const Color textFocus = primary400;
 
+  /// Icon/icon-disabled
+  static const Color iconDisabled = neutral400;
+
   static const Color surfaceDefault = white;
   static const Color surfaceSubtle = light200;
   static const Color surfaceMuted = light400;
@@ -81,10 +84,14 @@ class AppColors {
   static const Color btnPrimaryLightFill = info50;
   static const Color btnPrimaryLightText = primary600;
 
-  /// Btn-Style/Secondary/fill-color. En Figma no apunta a un primitivo
-  /// (front usa #7AC300). Se usa el valor de Figma.
-  static const Color btnSecondaryFill = Color(0xFF5FA540);
-  static const Color btnSecondaryText = white;
+  /// Btn-Style/Success
+  static const Color btnSuccessFill = success600;
+  static const Color btnSuccessText = white;
+
+  /// Btn-Style/Ghost (antes componente Link): sin fondo.
+  static const Color btnGhostText = tertiary800;
+  static const Color btnGhostIcon = tertiary800;
+  static const Color btnGhostTextDisabled = neutral400;
 
   static const Color btnDisabledFill = borderColorDefault;
   static const Color btnDisabledText = neutral400;

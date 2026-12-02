@@ -49,6 +49,9 @@ class AppTypography {
   /// Body/Large/Regular · 16/24
   static final TextStyle bodyLargeRegular = _style(size16, line24, regular);
 
+  /// Body/Large/Light · 16/24
+  static final TextStyle bodyLargeLight = _style(size16, line24, light);
+
   /// Body/Large/Bold · 16/24
   static final TextStyle bodyLargeBold = _style(size16, line24, bold);
 

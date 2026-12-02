@@ -136,48 +136,36 @@ class _LoginScreenState extends State<LoginScreen> {
           padding: const EdgeInsets.all(AppSpacing.paddingDefault),
           child: Column(
             children: [
+              // Settings
               const Align(
                 alignment: Alignment.topRight,
                 child: BotonMenuTresPuntos(color: AppColors.primary400),
               ),
               Expanded(
                 child: SingleChildScrollView(
+                  padding: const EdgeInsets.only(
+                    top: AppLayout.onboardingTopPadding,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const SizedBox(height: AppSpacing.space40),
-                      Padding(
-                        padding: const EdgeInsets.all(AppSpacing.space20),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const LogoSalevale(dark: false),
-                            const SizedBox(height: AppSpacing.space16),
-                            Semantics(
-                              header: true,
-                              child: Text(
-                                'Iniciar sesión',
-                                style: AppTypography.titleLargeLight
-                                    .copyWith(color: AppColors.textBrand),
-                              ),
-                            ),
-                          ],
+                      const _Encabezado(),
+                      if (modoBiometricos) ...[
+                        // Content: 40 entre el encabezado y Actions.
+                        const SizedBox(height: AppSpacing.space40),
+                        _AccionesBiometricos(
+                          onBiometricos: _entrarConBiometricos,
+                          onContrasena: () =>
+                              setState(() => _usarContrasena = true),
                         ),
-                      ),
-                      if (modoBiometricos)
-                        ..._biometricos()
-                      else
-                        ..._formulario(
-                          aviso: aviso,
+                      ] else ...[
+                        _formulario(aviso: aviso, camposActivos: !bloqueado),
+                        _accionesFormulario(
                           camposActivos: !bloqueado,
                           olvideActivo: !olvideBloqueado,
                           biometricosActivos: !bloqueado,
                         ),
-                      const SizedBox(height: AppSpacing.space16),
-                      const TextoVersion(
-                        version: StaffController.versionActual,
-                        color: AppColors.textSubtle,
-                      ),
+                      ],
                     ],
                   ),
                 ),
@@ -207,62 +195,59 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  List<Widget> _biometricos() => [
-        const SizedBox(height: AppSpacing.space20),
-        AppButton.primary(
-          'Iniciar sesión',
-          rightIcon: AppPhosphorIcons.faceId,
-          onPressed: _entrarConBiometricos,
-        ),
-        const SizedBox(height: AppSpacing.space8),
-        Center(
-          child: AppLink(
-            label: 'Iniciar sesión con contraseña',
-            leftIcon: AppPhosphorIcons.password,
-            onTap: () => setState(() => _usarContrasena = true),
+  /// Form: campos (y aviso, si hay) con 16 entre ellos y 20 arriba y abajo.
+  Widget _formulario({required Widget? aviso, required bool camposActivos}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.space20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AppTextField(
+            controller: _celular,
+            hint: 'Ingresa el número de celular',
+            rightIcon: AppPhosphorIcons.deviceMobile,
+            keyboardType: TextInputType.phone,
+            inputFormatters: [CelularInputFormatter()],
+            enabled: camposActivos,
           ),
-        ),
-      ];
+          const SizedBox(height: AppSpacing.space16),
+          AppTextField(
+            controller: _contrasena,
+            hint: 'Contraseña',
+            obscureText: !_verContrasena,
+            enabled: camposActivos,
+            rightIcon: _verContrasena
+                ? AppPhosphorIcons.eyeSlash
+                : AppPhosphorIcons.eye,
+            rightIconLabel:
+                _verContrasena ? 'Ocultar contraseña' : 'Mostrar contraseña',
+            onRightIconTap: () =>
+                setState(() => _verContrasena = !_verContrasena),
+          ),
+          if (aviso != null) ...[
+            const SizedBox(height: AppSpacing.space16),
+            aviso,
+          ],
+        ],
+      ),
+    );
+  }
 
-  List<Widget> _formulario({
-    required Widget? aviso,
+  /// Actions: grupo de botones (12 entre ellos), 24 al botón Ghost de
+  /// biométricos y 20 a la versión.
+  Widget _accionesFormulario({
     required bool camposActivos,
     required bool olvideActivo,
     required bool biometricosActivos,
-  }) =>
-      [
-        const SizedBox(height: AppSpacing.space20),
-        AppTextField(
-          controller: _celular,
-          hint: 'Ingresa el número de celular',
-          rightIcon: AppPhosphorIcons.deviceMobile,
-          keyboardType: TextInputType.phone,
-          inputFormatters: [CelularInputFormatter()],
-          enabled: camposActivos,
-        ),
-        const SizedBox(height: AppSpacing.space16),
-        AppTextField(
-          controller: _contrasena,
-          hint: 'Contraseña',
-          obscureText: !_verContrasena,
-          enabled: camposActivos,
-          rightIcon:
-              _verContrasena ? AppPhosphorIcons.eyeSlash : AppPhosphorIcons.eye,
-          rightIconLabel:
-              _verContrasena ? 'Ocultar contraseña' : 'Mostrar contraseña',
-          onRightIconTap: () =>
-              setState(() => _verContrasena = !_verContrasena),
-        ),
-        if (aviso != null) ...[
-          const SizedBox(height: AppSpacing.space16),
-          aviso,
-        ],
-        const SizedBox(height: AppSpacing.space16),
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
         AppButton.primary(
           'Iniciar sesión',
           onPressed: camposActivos ? _iniciarSesion : null,
         ),
-        const SizedBox(height: AppSpacing.space16),
+        const SizedBox(height: AppSpacing.space12),
         AppButton.primaryLight(
           'Olvidé mi contraseña',
           onPressed: olvideActivo
@@ -270,16 +255,81 @@ class _LoginScreenState extends State<LoginScreen> {
               : null,
         ),
         if (_conBiometricos) ...[
-          const SizedBox(height: AppSpacing.space8),
-          Center(
-            child: AppLink(
-              label: 'Iniciar sesión con biométricos',
-              leftIcon: AppPhosphorIcons.faceId,
-              onTap: biometricosActivos
-                  ? () => setState(() => _usarContrasena = false)
-                  : null,
+          const SizedBox(height: AppSpacing.space24),
+          AppButton.ghost(
+            'Iniciar sesión con biométricos',
+            leftIcon: AppSalevaleIcons.faceId,
+            onPressed: biometricosActivos
+                ? () => setState(() => _usarContrasena = false)
+                : null,
+          ),
+        ],
+        const SizedBox(height: AppSpacing.space20),
+        const TextoVersion(
+          version: StaffController.versionActual,
+          color: AppColors.textSubtle,
+        ),
+      ],
+    );
+  }
+}
+
+/// Onboarding: logo y título, 16 entre ellos y 20 de margen.
+class _Encabezado extends StatelessWidget {
+  const _Encabezado();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(AppSpacing.space20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const LogoSalevale(dark: false),
+          const SizedBox(height: AppSpacing.space16),
+          Semantics(
+            header: true,
+            child: Text(
+              'Iniciar sesión',
+              style: AppTypography.titleLargeLight
+                  .copyWith(color: AppColors.textBrand),
             ),
           ),
         ],
-      ];
+      ),
+    );
+  }
+}
+
+/// Variante "Login con biométricos": botón Primary sin ícono y botón Ghost
+/// con el ícono Password (24 entre ellos), luego 20 a la versión.
+class _AccionesBiometricos extends StatelessWidget {
+  const _AccionesBiometricos({
+    required this.onBiometricos,
+    required this.onContrasena,
+  });
+
+  final VoidCallback onBiometricos;
+  final VoidCallback onContrasena;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppButton.primary('Iniciar sesión', onPressed: onBiometricos),
+        const SizedBox(height: AppSpacing.space24),
+        AppButton.ghost(
+          'Iniciar sesión con contraseña',
+          leftIcon: const AppIconSource.phosphor(AppPhosphorIcons.password),
+          onPressed: onContrasena,
+        ),
+        const SizedBox(height: AppSpacing.space20),
+        const TextoVersion(
+          version: StaffController.versionActual,
+          color: AppColors.textSubtle,
+        ),
+      ],
+    );
+  }
 }

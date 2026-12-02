@@ -24,6 +24,10 @@ class AppLayout {
   /// Ancho del logo de Salevale en las pantallas.
   static const double logoWidth = 165;
 
+  /// Espacio arriba del logo en bienvenida y login. En Figma es
+  /// pt-[100px] sin variable: pendiente de token.
+  static const double onboardingTopPadding = 100;
+
   /// Ancho del texto del título de bienvenida.
   static const double welcomeTitleWidth = 302;
 }
