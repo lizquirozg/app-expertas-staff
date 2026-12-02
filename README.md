@@ -6,9 +6,11 @@ Prototipo navegable de la App Expertas de Salevale en Flutter web, con el design
 
 Sirve para:
 
-1. Adelantar trabajo de front al equipo de desarrollo.
-2. Que operación y coordinadores conozcan los flujos de la app para guiar a las Expertas.
-3. Que operación navegue las versiones futuras antes del lanzamiento.
+1. Que operación y coordinadores conozcan los flujos y sus variantes para guiar a las Expertas.
+2. Que operación navegue las versiones futuras antes del lanzamiento.
+3. Que QA compare cómo se planeó cada salida contra lo que se construyó.
+
+La app productiva la construye front; este prototipo sigue sus convenciones para ser fiel a la app.
 
 ## Cómo correrlo
 
