@@ -1,0 +1,28 @@
+{
+  "status": true,
+  "msn": "Consulta exitosa",
+  "result": {
+    "distributor": {
+      "number": "1234567",
+      "name": "Adriana",
+      "lastName": "López Ruiz",
+      "birthDate": "12/04/1989",
+      "cellphone": "6671123156"
+    },
+    "access": {
+      "password": "Salevale2026",
+      "passwordHistory": ["Salevale2025"],
+      "verificationCode": "123456"
+    },
+    "devices": {
+      "registered": {
+        "model": "iPhone 13 Pro"
+      },
+      "current": {
+        "model": "iPhone 17 Pro Max",
+        "lastAccess": "Hoy, 10:42 a. m.",
+        "city": "Ciudad de México"
+      }
+    }
+  }
+}

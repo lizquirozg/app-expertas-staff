@@ -1,0 +1,49 @@
+name: app_expertas_staff
+description: >-
+  App Expertas Staff: la app de las Expertas, con datos de ejemplo, para
+  conocer sus flujos. Prototipo sin backend.
+publish_to: 'none'
+
+# Número de la versión de la App Expertas que muestra este prototipo.
+version: 1.12.1+1
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Parte del SDK de Flutter (no es un paquete externo): textos del
+  # selector de fecha en español.
+  flutter_localizations:
+    sdk: flutter
+  # Aprobado (26-nov-2026). Igual que front: navegación y estado.
+  get: ^4.7.3
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - lib/mock_data/
+
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Roboto-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
+    - family: Phosphor
+      fonts:
+        - asset: assets/fonts/Phosphor.ttf
+    - family: PhosphorFill
+      fonts:
+        - asset: assets/fonts/Phosphor-Fill.ttf
